@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爺爺的木碗語文探險列車</title>
+<meta name="claude:search" content="以《爺爺的木碗》故事為主題的兒童互動語文學習單，做成一列四節車廂的探險列車。四站分別練習木林森、形旁聲旁、疊字和心情形容詞，有釣魚、連連看、點字找部件、積木拼字、填空等小遊戲，每段文字旁都有喇叭可以聽，答對收集星星。畫面是綠色森林、木頭色車廂和黃色星星，字大、按鈕大，適合平板上玩。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8ef,#0f1c14);--ink:light-dark(#1b2a20,#eef3ea);--soft:light-dark(#4d6152,#b5c6b8);
+--green:light-dark(#1f6a3f,#2f8a55);--leaf:light-dark(#3f9b5c,#57b876);--wood:light-dark(#a8703f,#c08a55);--woodl:light-dark(#f1e1cb,#3a2a1b);
+--card:light-dark(#ffffff,#18291e);--line:light-dark(#d7e3d2,#2c4434);--sun:#f5b80a;--red:light-dark(#c8372d,#ff7a6e);--pond:light-dark(#3c8fbf,#245f82);--pond2:light-dark(#8cc9e8,#3a85ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.kai,.opt,.fish text,.big{font-family:"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC",serif}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:.2em 0 .15em}
+h2{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:.1em 0 .4em}
+p{margin:.4em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+.btn{min-height:52px;padding:10px 22px;border-radius:999px;border:0;font-weight:700;font-size:18px;display:inline-flex;align-items:center;gap:8px}
+.go{background:var(--green);color:#fff}
+.go:hover{filter:brightness(1.08)}
+.ghost{background:var(--card);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* home */
+.hero{background:var(--green);color:#fff}
+.hero .sub{font-size:clamp(18px,2.6vw,24px);opacity:.92}
+.sign{display:inline-block;background:var(--sun);color:#2a1d00;font-weight:700;border-radius:8px;padding:4px 14px;font-size:16px}
+.train{width:100%;height:auto;display:block;margin-top:10px}
+.speech{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px clamp(16px,3vw,28px);font-size:18px}
+.speech .ding{font-family:"LXGW WenKai TC",serif;font-size:26px;color:var(--wood);font-weight:700}
+.stops{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.stops li{padding-left:14px;border-left:4px solid var(--leaf)}
+/* menu */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stars{font-weight:700;font-size:18px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.stars b{color:var(--sun)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.stc{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 18px 16px;display:grid;gap:6px;min-height:180px}
+.stc .no{font-weight:700;color:var(--wood)}
+.stc .ch{font-family:"LXGW WenKai TC",serif;font-size:54px;line-height:1;color:var(--green)}
+.stc h3{margin:0;font-size:22px}
+.stc.open{border-color:var(--leaf);box-shadow:0 6px 0 var(--leaf)}
+.stc.open:hover{transform:translateY(-2px)}
+.stc[disabled]{opacity:.55;cursor:not-allowed}
+.soon{font-size:15px;color:var(--soft)}
+/* game */
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.dots i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.d{background:var(--leaf)}.dots i.c{background:var(--wood)}
+.tag{display:inline-block;background:var(--woodl);color:var(--ink);border-radius:8px;padding:2px 12px;font-weight:700}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,30px)}
+.lead{font-size:19px;color:var(--soft)}
+.q{font-size:clamp(21px,3vw,26px);font-weight:700;margin:14px 0 12px}
+.pic{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0}
+.pic svg{max-width:100%;height:auto}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.opt{min-height:64px;border-radius:16px;border:3px solid var(--line);background:var(--bg);font-size:24px;font-weight:700;display:flex;align-items:center;gap:12px;padding:10px 16px;text-align:left}
+.opt b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;font-family:"Noto Sans TC",sans-serif}
+.opt:hover:not([disabled]){border-color:var(--leaf)}
+.opt.wrong{border-color:var(--red);opacity:.55;text-decoration:line-through}
+.opt.wrong b{background:var(--red)}
+.opt.right{border-color:var(--leaf);background:light-dark(#e3f4e7,#1f3f2a)}
+.opt[disabled]{cursor:default}
+.hint{margin-top:14px;border-radius:14px;padding:12px 16px;background:light-dark(#fff3d6,#3a2f12);border:2px solid var(--sun);font-size:18px}
+.hint b{color:var(--wood)}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say>p,.say>span{flex:1;margin:.15em 0}
+.spk{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--wood);color:#fff;display:grid;place-items:center;padding:0}
+.spk svg{width:24px;height:24px}
+.spk:hover{filter:brightness(1.1)}
+.spk.on{background:var(--sun);color:#2a1d00}
+.q.say .spk{margin-top:-4px}
+.optw{display:flex;gap:8px;align-items:center}
+.optw .opt{flex:1}
+.lbl{display:flex;justify-content:center;align-items:center;gap:8px}
+.lbl p{margin:0}
+.ok{margin-top:16px;border-radius:16px;padding:14px 18px;background:light-dark(#e3f4e7,#1f3f2a);border:2px solid var(--leaf);font-size:19px}
+.ok .got{font-weight:700;color:var(--green);display:block;margin-bottom:4px}
+:root[data-theme=dark] .ok .got{color:var(--leaf)}
+.next{margin-top:16px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.big{font-size:clamp(40px,9vw,72px);line-height:1.15;letter-spacing:.06em;text-align:center;color:var(--green);word-break:break-all}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-family:"LXGW WenKai TC",serif;font-size:24px}
+.chain span{background:var(--woodl);border-radius:10px;padding:2px 12px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.replay{min-height:44px;font-size:16px;padding:6px 16px}
+/* ancient 木 */
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .9s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+/* fishing */
+.pond{background:linear-gradient(var(--pond2),var(--pond));border-radius:28px;padding:18px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 4px}
+.fish{background:none;border:0;padding:0;min-height:70px;display:grid;place-items:center}
+.fish svg{width:130px;height:66px;animation:sw var(--d,3s) ease-in-out infinite alternate}
+.fish:hover svg{transform:scale(1.06)}
+.fish.gone{visibility:hidden}
+.fish.oops svg{animation:shake .4s}
+@keyframes sw{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.basket{margin-top:14px;background:var(--woodl);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:60px}
+.basket .w{font-family:"LXGW WenKai TC",serif;font-size:22px;background:var(--card);border-radius:10px;padding:2px 12px;border:2px solid var(--wood)}
+/* matching */
+.match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px 18%;padding:4px 0}
+.match svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mi{min-height:84px;border-radius:16px;border:3px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;position:relative;z-index:1}
+.mi.l{font-family:"LXGW WenKai TC",serif;font-size:44px;font-weight:700;color:var(--green)}
+.mi.r{flex-direction:column;gap:2px;font-weight:700}
+.mi.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.mi.m{border-color:var(--leaf);background:light-dark(#e3f4e7,#1f3f2a);cursor:default}
+.mi.bad{border-color:var(--red)}
+/* end */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:12px 0}
+.trio>div{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.trio .c{font-family:"LXGW WenKai TC",serif;font-size:56px;line-height:1.1;color:var(--green)}
+.motto{font-family:"LXGW WenKai TC",serif;font-size:clamp(26px,5vw,40px);text-align:center;color:var(--wood);margin:14px 0;font-weight:700}
+.score{font-size:clamp(30px,6vw,46px);font-weight:700;text-align:center}
+.score b{color:var(--sun)}
+/* shared additions */
+.stc .sc{font-weight:700;font-size:16px}.stc .sc b{color:var(--sun)}
+.rev{margin-top:16px;border-radius:16px;padding:14px 18px;background:light-dark(#fde8dc,#3d2418);border:2px solid #e07a1f;font-size:19px}
+.rev .got{font-weight:700;color:#c25e0c;display:block;margin-bottom:4px}
+.sub{border-top:2px dashed var(--line);padding-top:14px;margin-top:18px}
+.sub:first-child{border-top:0;margin-top:0;padding-top:0}
+.sent{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-family:"LXGW WenKai TC",serif;font-size:clamp(22px,3.2vw,27px);line-height:1.7;margin:8px 0 14px}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--wood);text-align:center;color:transparent}
+mark{background:var(--mc,var(--sun));color:#1b1b1b;border-radius:8px;padding:0 6px}
+.story{background:var(--woodl);border-radius:16px;padding:14px 16px;font-family:"LXGW WenKai TC",serif;font-size:clamp(22px,3.2vw,27px);line-height:1.75;margin:8px 0}
+.story p{margin:0}
+/* listen chips */
+.listen{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}
+.lc{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:6px 10px 6px 16px}
+.lc span{font-family:"LXGW WenKai TC",serif;font-size:44px;line-height:1.1;font-weight:700}
+.lc small{font-size:18px;color:var(--soft)}
+/* character parts */
+.pcs{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;margin:8px 0}
+.pcw{display:grid;justify-items:center;gap:6px}
+.pc{position:relative;width:170px;height:170px;border:3px solid var(--line);border-radius:18px;background:var(--bg)}
+.pc .g{position:absolute;inset:0;display:grid;place-items:center;font-family:"LXGW WenKai TC",serif;font-size:140px;line-height:1;font-weight:700}
+.pc .a{color:#2f6fd0}.pc .b{color:#e07a1f}
+.zone{position:absolute;border:0;background:transparent;border-radius:14px}
+.zone:hover,.zone:focus-visible{background:light-dark(rgba(245,184,10,.28),rgba(245,184,10,.22))}
+.zone.x{background:light-dark(rgba(200,55,45,.18),rgba(255,122,110,.2))}
+.plbl{font-family:"LXGW WenKai TC",serif;font-size:28px;font-weight:700}
+.same{color:#2f6fd0}.diff{color:#e07a1f}
+/* writing */
+.wr{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin:10px 0}
+.wc{display:grid;justify-items:center;gap:8px}
+.grid{position:relative;width:220px;height:220px;border:3px solid var(--red);background:var(--card);touch-action:none}
+.grid svg{position:absolute;inset:0;width:100%;height:100%}
+.grid .g{position:absolute;inset:0;display:grid;place-items:center;font-family:"LXGW WenKai TC",serif;font-size:180px;line-height:1}
+.grid.tr .g{opacity:.18}
+.grid canvas{position:absolute;inset:0;width:100%;height:100%}
+.zy{font-size:22px;font-weight:700}
+.wc .row{justify-content:center}
+.sm{min-height:44px;font-size:16px;padding:6px 16px}
+.eq{font-family:"LXGW WenKai TC",serif;font-size:clamp(34px,7vw,56px);text-align:center;font-weight:700}
+/* blocks */
+.slots{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+.slot{width:110px;height:110px;border:3px dashed var(--wood);border-radius:16px;display:grid;place-items:center;font-family:"LXGW WenKai TC",serif;font-size:64px;font-weight:700;background:var(--bg)}
+.slot small{display:block;font:700 15px "Noto Sans TC",sans-serif;color:var(--soft);text-align:center}
+.blocks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.blk{width:76px;height:76px;border-radius:14px;border:0;background:var(--wood);color:#fff;font-family:"LXGW WenKai TC",serif;font-size:44px;font-weight:700;box-shadow:0 5px 0 light-dark(#7d4f28,#6e4522)}
+.blk[disabled]{opacity:.35}
+.houses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
+.house{background:var(--woodl);border-radius:18px 18px 12px 12px;padding:12px 14px;position:relative}
+.house h3{margin:0 0 6px;font-size:20px}
+.house .w{font-family:"LXGW WenKai TC",serif;font-size:36px;font-weight:700;background:var(--card);border-radius:10px;padding:0 12px;margin:4px;display:inline-block;color:var(--green)}
+/* certificate */
+.cert{border:6px double var(--wood);border-radius:20px;padding:24px;text-align:center;background:var(--bg)}
+.cert h3{font-family:"LXGW WenKai TC",serif;font-size:clamp(28px,5vw,40px);margin:0 0 10px;color:var(--wood)}
+.cert input{font:inherit;font-size:22px;text-align:center;border:0;border-bottom:3px solid var(--wood);background:transparent;color:var(--ink);width:min(260px,100%);padding:4px}
+.cert .big{font-size:clamp(34px,7vw,52px)}
+/* multi */
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.chip{min-height:60px;min-width:96px;border-radius:999px;border:3px solid var(--line);background:var(--bg);font-family:"LXGW WenKai TC",serif;font-size:28px;font-weight:700;padding:4px 18px}
+.chip.on{border-color:var(--sun);background:light-dark(#fff3d6,#3a2f12)}
+.chip.right{border-color:var(--leaf);background:light-dark(#e3f4e7,#1f3f2a)}
+/* pairs text */
+.match.tx{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 10%}
+.match.tx .mi.l{font-size:clamp(22px,3.4vw,30px);min-height:64px;white-space:nowrap;padding:6px 8px}
+.match.tx .mi.r{font-size:18px;min-height:64px;text-align:left;padding:8px 12px}
+.storylist{margin-top:12px;display:grid;gap:8px}
+.storylist .say{background:var(--bg);border-radius:12px;padding:6px 10px}
+.mood{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media (max-width:520px){.pc{width:140px;height:140px}.pc .g{font-size:114px}.grid{width:180px;height:180px}.grid .g{font-size:148px}.match.tx{gap:10px 8%}}
+@media (prefers-reduced-motion:reduce){.draw path{animation:none;stroke-dashoffset:0}.fish svg{animation:none}.stc.open:hover{transform:none}}
+</style>
+</head>
+<body>
+<main id="app"><section class="band hero"><div class="wrap"><h1>爺爺的木碗，互動學習平台</h1><p class="sub">四系列合輯：語文探險列車</p></div></section></main>
+<script>
+{
+const app=document.getElementById('app');
+const L='ＡＢＣＤ';
+const BL='（　　）';
+
+/* ---------- 喇叭：錄好的語音 ---------- */
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const H=t=>{let h=0x811c9dc5;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const TXT={};
+const sp=t=>{const h=H(t);TXT[h]=t;return `<button class="spk" data-say="${h}" aria-label="聽一聽" title="聽一聽">${ICON}</button>`};
+const say=(t,cls='')=>`<div class="say ${cls}">${sp(t)}<p>${t}</p></div>`;
+const hintBox=t=>`<div class="hint say" role="status">${sp(t)}<p><b>提示　</b>${t}</p></div>`;
+
+const ZY={'ㄅㄚˋ':'爸','ㄧㄝˊ':'爺','ㄇㄚˇ':'馬','ㄋㄞˇ':'奶','ㄍㄨ':'姑','ㄇㄚ':'媽','ㄅㄚ':'巴','ㄧㄝ':'耶'};
+const spoken=t=>{let s=t;for(const k of Object.keys(ZY))s=s.split(k).join(ZY[k]);return s.split(BL).join('，，').replace(/[（）]/g,'，')};
+function speak(t){try{const s=window.speechSynthesis;if(!s||!t)return false;s.cancel();const u=new SpeechSynthesisUtterance(spoken(t));u.lang='zh-TW';u.rate=.95;const v=s.getVoices().find(v=>/zh[-_]TW/i.test(v.lang));if(v)u.voice=v;s.speak(u);return true}catch(e){return false}}
+const au=new Audio();let curBtn=null;
+function stopAll(){try{au.pause()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(curBtn)curBtn.classList.remove('on');curBtn=null}
+function play(h,btn){const same=curBtn===btn&&btn;stopAll();if(same)return;curBtn=btn;if(btn)btn.classList.add('on');
+ const fb=()=>{if(curBtn!==btn)return;if(!speak(TXT[h])&&btn)btn.classList.remove('on')};
+ au.onended=()=>{if(curBtn===btn)stopAll()};au.onerror=fb;au.src=`audio/${h}.mp4`;const p=au.play();if(p)p.catch(e=>{if(e&&e.name!=='AbortError')fb()})}
+document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b){e.preventDefault();play(b.dataset.say,b)}});
+
+/* ---------- pictures ---------- */
+const oneTree=(x,s=1)=>`<g transform="translate(${x},0) scale(${s})"><rect x="-5" y="44" width="10" height="26" rx="3" fill="var(--wood)"/><circle cx="0" cy="34" r="20" fill="var(--leaf)"/><circle cx="-11" cy="24" r="12" fill="var(--leaf)"/><circle cx="10" cy="20" r="14" fill="var(--green)"/><circle cx="0" cy="12" r="10" fill="var(--leaf)"/></g>`;
+const trees=n=>`<svg width="${n*48+8}" height="72" viewBox="0 0 ${n*48+8} 72" aria-label="${['','一','兩','三'][n]}棵樹">${Array.from({length:n},(_,k)=>oneTree(28+k*48,.95)).join('')}</svg>`;
+const ancient=(anim,labels)=>`<svg width="${labels?300:220}" height="230" viewBox="${labels?'-40':'0'} 0 ${labels?300:220} 230" role="img" aria-label="木的古字">
+<rect x="6" y="6" width="208" height="218" rx="18" fill="var(--woodl)"/>
+<g class="${anim?'draw':''}" fill="none" stroke="var(--ink)" stroke-width="11" stroke-linecap="round">
+<path pathLength="1" d="M110 30 V200" style="animation-delay:.1s"/>
+<path pathLength="1" d="M110 92 Q84 78 58 34" style="animation-delay:.9s"/>
+<path pathLength="1" d="M110 92 Q136 78 162 34" style="animation-delay:1.5s"/>
+<path pathLength="1" d="M110 146 Q82 164 56 204" style="animation-delay:2.1s"/>
+<path pathLength="1" d="M110 146 Q138 164 164 204" style="animation-delay:2.7s"/></g>
+${labels?`<g font-size="19" font-weight="700" fill="var(--green)" font-family="Noto Sans TC,sans-serif"><text x="176" y="46">樹枝</text><text x="122" y="128">樹幹</text><text x="176" y="200">樹根</text></g>`:''}</svg>`;
+const bowl=`<svg width="200" height="130" viewBox="0 0 200 130" role="img" aria-label="木碗"><ellipse cx="100" cy="120" rx="70" ry="7" fill="var(--line)"/><path d="M22 46 Q28 112 100 114 Q172 112 178 46 Z" fill="var(--wood)"/><path d="M40 70 Q100 82 160 70" stroke="light-dark(#8a5a30,#9a6a3c)" stroke-width="3" fill="none"/><path d="M48 92 Q100 102 152 92" stroke="light-dark(#8a5a30,#9a6a3c)" stroke-width="3" fill="none"/><ellipse cx="100" cy="46" rx="78" ry="16" fill="light-dark(#c99062,#d9a06e)"/><ellipse cx="100" cy="48" rx="66" ry="11" fill="light-dark(#8a5a30,#6e4522)"/></svg>`;
+const fishSvg=(w,c)=>`<svg viewBox="0 0 130 66" aria-hidden="true"><path d="M104 33 L128 12 L124 33 L128 54 Z" fill="${c}"/><ellipse cx="60" cy="33" rx="50" ry="27" fill="${c}"/><circle cx="22" cy="27" r="4" fill="#1b2a20"/><text x="64" y="42" text-anchor="middle" font-size="25" font-weight="700" fill="#1b2a20">${w}</text></svg>`;
+
+function person(o){const sk='#f2c9a0',hc=o.hair;
+const hair=o.style==='old'?`<path d="M51 78 Q48 52 62 42 L64 64 Z M119 78 Q122 52 108 42 L106 64 Z" fill="${hc}"/><path d="M62 40 Q85 30 108 40 Q85 36 62 40Z" fill="${hc}"/>`
+ :o.style==='bun'?`<circle cx="85" cy="30" r="15" fill="${hc}"/><path d="M50 80 Q46 34 85 34 Q124 34 120 80 Q112 52 85 50 Q58 52 50 80Z" fill="${hc}"/>`
+ :o.style==='long'?`<path d="M48 104 Q40 34 85 32 Q130 34 122 104 Q116 60 85 50 Q54 60 48 104Z" fill="${hc}"/>`
+ :`<path d="M51 66 Q52 30 85 30 Q118 30 119 66 Q110 46 85 44 Q60 46 51 66Z" fill="${hc}"/>`;
+const it={
+ cane:'<path d="M128 132 Q138 116 150 128" stroke="#7d4f28" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="150" y1="128" x2="150" y2="192" stroke="#7d4f28" stroke-width="6" stroke-linecap="round"/>',
+ bowl:'<path d="M60 140 Q85 168 110 140Z" fill="#a8703f"/><ellipse cx="85" cy="140" rx="25" ry="5" fill="#c99062"/>',
+ hammer:'<line x1="126" y1="166" x2="150" y2="124" stroke="#7d4f28" stroke-width="7" stroke-linecap="round"/><rect x="136" y="108" width="30" height="14" rx="3" fill="#6b6b6b" transform="rotate(30 151 115)"/>',
+ board:'<rect x="6" y="146" width="64" height="16" rx="3" fill="#c99062" stroke="#8a5a30" stroke-width="2" transform="rotate(-12 38 154)"/>',
+ cloth:'<path d="M120 148 h28 l-4 22 h-24z" fill="#6fb3d9"/><path d="M124 156 h20 M123 163 h20" stroke="#fff" stroke-width="2"/>',
+ apron:'<path d="M60 130 H110 V190 H60 Z" fill="#fff"/><path d="M62 130 Q85 120 108 130" stroke="#e8a0a8" stroke-width="4" fill="none"/><rect x="70" y="150" width="30" height="16" rx="4" fill="#f6c5cb"/>',
+ bag:'<rect x="124" y="150" width="32" height="28" rx="6" fill="#c8372d"/><path d="M130 150 Q140 134 150 150" stroke="#c8372d" stroke-width="4" fill="none"/>'};
+return `<svg width="170" height="200" viewBox="0 0 170 200" role="img" aria-label="${o.label}"><g opacity="${o.ghost?.5:1}">
+<ellipse cx="85" cy="194" rx="62" ry="5" fill="var(--line)"/>
+<path d="M33 192 Q36 118 85 112 Q134 118 137 192 Z" fill="${o.shirt}"/>
+${o.apron?it.apron:''}
+<rect x="76" y="96" width="18" height="20" fill="${sk}"/>
+<circle cx="85" cy="70" r="34" fill="${sk}"/>${hair}
+<circle cx="73" cy="72" r="3.5" fill="#222"/><circle cx="97" cy="72" r="3.5" fill="#222"/>
+${o.style==='old'?'<path d="M66 63 h12 M92 63 h12" stroke="#ddd" stroke-width="4" stroke-linecap="round"/>':''}
+<path d="M75 86 Q85 93 95 86" stroke="#a0522d" stroke-width="3" fill="none" stroke-linecap="round"/>
+${o.beard?'<path d="M58 80 Q60 124 85 128 Q110 124 112 80 Q100 96 85 94 Q70 96 58 80Z" fill="#f4f4f4" stroke="#cfcfcf"/>':''}
+${(o.items||[]).map(k=>it[k]).join('')}</g>
+${o.ghost?'<text x="85" y="86" text-anchor="middle" font-size="64" font-weight="700" fill="var(--wood)" font-family="Noto Sans TC,sans-serif">？</text>':''}</svg>`}
+const GRANDPA=person({label:'白頭髮、白鬍子、拄著拐杖、捧著木碗的老人',hair:'#f0f0f0',style:'old',beard:1,shirt:'#7a8f6a',items:['cane','bowl']});
+const DAD=person({label:'黑頭髮、拿著槌子和木板的男人',hair:'#2a2a2a',shirt:'#3c6e9e',items:['hammer','board']});
+const MOM=person({label:'圍著圍裙、拿著抹布的女人',hair:'#2a2a2a',style:'long',shirt:'#c8507a',apron:1,items:['cloth']});
+const GRANDMA=person({label:'還沒來的奶奶',hair:'#f0f0f0',style:'bun',shirt:'#8c6bb1',ghost:1});
+const AUNT=person({label:'來家裡作客的女人',hair:'#4a2a1a',style:'bun',shirt:'#e08a2e',items:['bag']});
+
+const listen=chars=>`<div class="listen">${chars.map(c=>`<div class="lc"><span>${c}</span>${sp(c)}</div>`).join('')}</div>`;
+const COL={開心:'#ffd23f',高興:'#ffd23f',緊張:'#b39ddb',生氣:'#ef5350',不耐煩:'#ff9f43',孤單:'#90a4ae',懊悔:'#5c9ded',懊惱:'#5c9ded',感動:'#f48fb1',興奮:'#ffa726',難過:'#64b5f6',害怕:'#9575cd',驕傲:'#ffca28',快樂:'#ffe066',得意:'#ffd54f',悲傷:'#64b5f6',憤怒:'#e53935',無聊:'#bdbdbd',傷心:'#64b5f6',害羞:'#f8bbd0'};
+const col=t=>COL[t.replace(/地$/,'')]||'var(--sun)';
+
+/* ---------- 第一站 ---------- */
+const FISH=[['木碗',1],['木匠',1],['木椅',1],['木頭',1],['木片',1],['木屑',1],['瓷碗',0],['麵包',0],['公雞',0],['爐子',0],['小手',0],['院子',0]];
+const T1={fishExp:'（木的古字）上面是樹枝，中間是樹幹，下面是樹根，所以有「木」的字，常常和樹、木頭有關係喔！',fishQ:'找出故事裡有「木」字的詞，點一下把它釣起來！',fishOk:'6 條全部釣到了！這些詞都和木頭有關係喔！',fishNo:w=>`「${w}」裡面沒有「木」字喔，再找找看！`,
+ motto:'一木是樹，二木成林，三木成森。',end1:'古人只用三個木，就能表示「非常多」的木，真聰明！',end2:'你還釣到了 6 條木字詞魚：木碗、木匠、木椅、木頭、木片、木屑！'};
+const TRIO=[['木',1,'一棵樹'],['林',2,'兩個木，一片樹林'],['森',3,'三個木，樹非常多、非常茂密']];
+const S1=[
+{type:'mc',tag:'開場',title:'《爺爺的木碗》',lead:'還記得故事裡的小托馬斯嗎？',pic:bowl,q:'小托馬斯蹲在地上做什麼呢？',
+ opts:[{t:'木碗',ok:1},{t:'泥碗',h:'想一想，小托馬斯手上拿的是一塊泥巴，還是一塊木頭呢？'},{t:'玻璃碗',h:'玻璃碗不是用小刀削出來的喔！再想想小托馬斯在削什麼？'}],
+ ok:'小托馬斯蹲在地上，拿著小刀削木頭，在做木碗。',afterSay:['木碗是用什麼做的？木碗是用木頭做的，木頭又是從大樹來的。','今天，我們就來認識「木」這個字。'],chain:1},
+{type:'mc',tag:'第一關',title:'猜猜看',anim:1,pic:ancient(1),q:'這是「木」的古字，它看起來像什麼？',
+ opts:[{t:'像樹木',ok:1},{t:'像小草',h:'小草很矮、很軟，可是這個字中間有一根又長又直的線喔！'},{t:'像石頭',h:'石頭是圓圓的一塊，這個字有往上和往下伸出去的線，再看看！'}],ok:'像樹木！'},
+{type:'fish',tag:'第二關',title:'木頭做的東西'},
+{type:'mc',tag:'第三關',title:'從一個木開始',pic:`${trees(1)}<span class="big">＝ 木</span>`,lead:'一棵樹，寫成一個「木」。',q:'那麼，一個「木」代表幾棵樹？',
+ opts:[{t:'一棵樹',ok:1},{t:'兩棵樹',h:'數一數，「木」只有一個喔！'},{t:'一大片樹林',h:'一大片樹林有好多棵樹，這裡只有一個木呢！'}],ok:'一個木，就是一棵樹。如果有兩棵樹、三棵樹、很多的樹木……又要怎麼寫呢？我們繼續看下去！'},
+{type:'mc',tag:'第四關',title:'很多的木',pic:`<div class="big">木木木木<br>木木木木</div>`,q:'要表示很多木頭，我們需要寫這麼多個「木」嗎？',
+ opts:[{t:'需要',h:'寫這麼多，手會好痠喔！古人想到了更聰明的辦法。'},{t:'不需要',ok:1}],ok:'不需要！古人很聰明，來看看他們怎麼表達！'},
+{type:'mc',tag:'第五關',title:'兩個木',pic:`<div class="big">木 ＋ 木 ＝ ？</div>`,q:'兩個木在一起，是什麼字呢？',
+ opts:[{t:'林',ok:1},{t:'森',h:'「森」有三個木喔，數一數上面有幾個木？'},{t:'本',h:'「本」只有一個木，下面多了一橫，不是兩個木。'}],ok:'是「林」！兩棵樹站在一起，就是一片樹林。'},
+{type:'mc',tag:'第六關',title:'更多更多的木',lead:'樹林已經有很多木了，如果要更多更多的木呢？',q:'想想看，三個木像什麼？',
+ opts:[{t:'像一棵小樹',h:'一棵小樹只要一個木就夠了，三個木一定更多！'},{t:'像很多很多的樹',ok:1},{t:'像一塊木板',h:'木板是一片一片平平的，三個木是一棵一棵的樹喔！'}],ok:'三個木就是「森」，樹又高又密，一棵挨著一棵。「林」加上「森」，就是「森林」！'},
+{type:'pairs',tag:'第七關',title:'比一比、連一連',q:'把左邊的字和右邊相配的樹連起來。',mode:'whole',
+ L:['木','林','森'],R:[1,2,3].map(n=>`${trees(n)}<span>${['','一','兩','三'][n]}棵樹</span>`),first:'先點左邊的字，再點右邊的樹喔！',hint:()=>'數數看這個字有幾個木，就配幾棵樹！',ok:'全部配對成功！木、林、森，樹越來越多！'},
+{type:'mc',tag:'小挑戰',title:'疊在一起的字',lead:'還有別的字，也是把同一個字疊起來，表示「很多」喔！',pic:`<div class="big">口 ＋ 口 ＋ 口 ＝ ？</div>`,q:'三個口疊起來，是什麼字呢？',
+ opts:[{t:'回',h:'「回」是一個大口包著小口，不是三個口疊起來。'},{t:'品',ok:1},{t:'日',h:'「日」裡面只有一橫，數一數，要三個口喔！'}],ok:'三個口是「品」。三個「人」是「眾」，三個「日」是「晶」，你都看出來了嗎？'},
+{type:'end1',tag:'結尾',title:'恭喜完成小樹探險！'}];
+
+/* ---------- 第二站 ---------- */
+const PHO={巴:['爸','ㄅㄚˋ','爸爸','父'],耶:['爺','ㄧㄝˊ','爺爺','父'],馬:['媽','ㄇㄚ','媽媽','女'],乃:['奶','ㄋㄞˇ','奶奶','女'],古:['姑','ㄍㄨ','姑姑','女']};
+const RAD=['父','女'],BLOCKS=['父','巴','耶','女','馬','乃','古'];
+const B2={
+ bothR:(a,b)=>`「${a}」和「${b}」都是看意思的形旁喔！要一塊形旁，加一塊聽聲音的聲旁。`,
+ bothP:(a,b)=>`「${a}」和「${b}」都是聽聲音的聲旁喔！要一塊聽聲音的聲旁，加一塊看意思的形旁。`,
+ pos:(p,r)=>`「${p}」是聲旁，「${r}」是形旁。要先放形旁，再放聲旁：「${r}」＋「${p}」才能組合成「${PHO[p][0]}」。`,
+ mis:(r,p)=>{const x=PHO[p],m=x[3]==='父';return `「${r}」＋「${p}」拼不出代表家人的字喔！「${p}」唸起來像${x[2]}的「${x[0]}」，${x[2]}是${m?'男生':'女生'}，要用和${m?'男性':'女性'}有關的「${x[3]}」。`},
+ again:c=>`「${c}」已經組合過了，再找找別的！`,
+ good:(r,p)=>`${r}（形旁）＋${p}（聲旁）＝${PHO[p][0]}（${PHO[p][1]}，${PHO[p][2]}）`,
+ all:'全部組合完成！形旁看意思，聲旁聽聲音！'};
+const S2=[
+{type:'info',tag:'第一關',title:'我們都是一家人',says:['故事裡的家人，藏著文字的秘密喔！我們來找找看。','形旁：表示字的意思；聲旁：表示字的讀音。']},
+{type:'mc2',tag:'第一關',title:'找一找　第 1 題',lead:'兩張圖都要回答喔！',both:'你找到爺爺和爸爸了！看看他們的名字「爺」和「爸」，接下來要仔細比一比喔！',subs:[
+ {pic:GRANDPA,q:'圖一：這是小托馬斯的誰？',opts:[{t:'爸爸',h:'看看他的頭髮和鬍子，白白的，年紀比爸爸大很多喔！'},{t:'爺爺',ok:1}],ok:'白頭髮、白鬍子、拄著拐杖，捧著木碗，他是爺爺。'},
+ {pic:DAD,q:'圖二：這是小托馬斯的誰？',opts:[{t:'爸爸',ok:1},{t:'爺爺',h:'看看他的頭髮是黑色的，也沒有白鬍子，比爺爺年輕喔！'}],ok:'黑頭髮、拿著槌子和木板，他是木匠爸爸。'}]},
+{type:'write',tag:'第一關',title:'寫一寫：爺、爸',lead:'爺爺是爸爸的爸爸喔！先看看「爺」和「爸」怎麼寫，一筆一筆跟著寫寫看！',chars:[['爺','ㄧㄝˊ'],['爸','ㄅㄚˋ']]},
+{type:'part',tag:'第一關',title:'找一找　第 2 題',dir:'v',chars:[['爺',42,'父','耶'],['爸',46,'父','巴']],ans:0,
+ q:'爺爺的「爺」和爸爸的「爸」，哪裡一樣？請點一點一樣的地方。',h:'仔細看，下面的部分長得不一樣喔！找一找兩個字一模一樣的地方。',
+ rv:'是上面一樣。兩個字的上面都是「父」，長得一模一樣！下一題你一定可以的！',ok:'兩個字的上面都是「父」，長得一模一樣！'},
+{type:'part',tag:'第一關',title:'找一找　第 3 題',dir:'v',chars:[['爺',42,'父','耶'],['爸',46,'父','巴']],ans:1,
+ q:'爺爺的「爺」和爸爸的「爸」，哪裡不一樣？請點一點不一樣的地方。',h:'仔細看，兩個字的上面長得一樣，都是「父」喔！再看看下面。',
+ rv:'是下面不一樣。兩個字上面都是「父」，下面不一樣：「爺」的下面是「耶」，「爸」的下面是「巴」。它們藏著什麼祕密呢？我們繼續看下去！下一題你一定可以的！',
+ ok:'兩個字上面都是「父」，下面不一樣：「爺」的下面是「耶」，「爸」的下面是「巴」。它們藏著什麼祕密呢？我們繼續看下去！'},
+{type:'mc2',tag:'第一關',title:'讀一讀　第 4 題',lead:'兩個字都要回答喔！',both:'「爸」讀 ㄅㄚˋ，「爺」讀 ㄧㄝˊ，讀音不一樣！為什麼呢？我們來找答案！',subs:[
+ {listen:['爸'],q:'爸爸的「爸」讀什麼音？',opts:[{t:'ㄅㄚˋ',ok:1},{t:'ㄧㄝˊ'}],h:'按喇叭鍵聽一聽，「爸」唸起來像「巴」喔！',ok:'「爸」讀做 ㄅㄚˋ。'},
+ {listen:['爺'],q:'爺爺的「爺」讀什麼音？',opts:[{t:'ㄅㄚˋ'},{t:'ㄧㄝˊ',ok:1}],h:'按喇叭鍵聽一聽，「爺」唸起來像「耶」喔！',ok:'「爺」讀做 ㄧㄝˊ。'}]},
+{type:'mc2',tag:'第一關',title:'聽一聽　第 5 題',lead:'兩個字都要回答喔！',both:'「爸」的讀音像「巴」，「爺」的讀音像「耶」！原來下面的部分會告訴我們讀音。',subs:[
+ {listen:['父','巴','爸'],q:'「爸」的讀音像「父」還是「巴」？',opts:[{t:'父'},{t:'巴',ok:1}],h:'按喇叭鍵唸唸看：父、巴、爸，哪兩個字的聲音比較像？',ok:'「爸」ㄅㄚˋ 像「巴」ㄅㄚ。'},
+ {listen:['父','耶','爺'],q:'「爺」的讀音像「父」還是「耶」？',opts:[{t:'父'},{t:'耶',ok:1}],h:'按喇叭鍵唸唸看：父、耶、爺，哪兩個字的聲音比較像？',ok:'「爺」ㄧㄝˊ 像「耶」ㄧㄝ。'}]},
+{type:'mc',tag:'第一關',title:'找一找　第 6 題',pic:MOM,q:'拿著抹布擦桌子的是誰？',opts:[{t:'奶奶',h:'她的頭髮是黑色的，比較年輕喔！而且故事裡沒有奶奶。'},{t:'媽媽',ok:1}],ok:'她圍著圍裙、拿著抹布，是常常擦桌子的媽媽。'},
+{type:'mc',tag:'第一關',title:'想一想　第 7 題',pic:GRANDMA,q:'爸爸的媽媽還沒來，她是小托馬斯的誰？',opts:[{t:'媽媽',h:'她是「爸爸的」媽媽，頭髮白白的，年紀比較大喔！就像爸爸的爸爸是爺爺，爸爸的媽媽是……？'},{t:'奶奶',ok:1}],ok:'爸爸的爸爸是爺爺，爸爸的媽媽是奶奶。'},
+{type:'write',tag:'第一關',title:'寫一寫：媽、奶',lead:'奶奶是爸爸的媽媽喔！先看看「媽」和「奶」怎麼寫，一筆一筆跟著寫寫看！',chars:[['媽','ㄇㄚ'],['奶','ㄋㄞˇ']]},
+{type:'part',tag:'第一關',title:'找一找　第 8 題',dir:'h',chars:[['媽',40,'女','馬'],['奶',44,'女','乃']],ans:0,
+ q:'媽媽的「媽」和奶奶的「奶」，哪裡一樣？請點一點一樣的地方。',h:'仔細看，右邊的部分長得不一樣喔！找一找兩個字一模一樣的地方。',
+ rv:'是左邊一樣。兩個字的左邊都是「女」，長得一模一樣！下一題你一定可以的！',ok:'兩個字的左邊都是「女」，長得一模一樣！'},
+{type:'part',tag:'第一關',title:'找一找　第 9 題',dir:'h',chars:[['媽',40,'女','馬'],['奶',44,'女','乃']],ans:1,
+ q:'媽媽的「媽」和奶奶的「奶」，哪裡不一樣？請點一點不一樣的地方。',h:'仔細看，兩個字的左邊長得一樣，都是「女」喔！再看看右邊。',
+ rv:'是右邊不一樣。兩個字左邊都是「女」，右邊不一樣：「媽」的右邊是「馬」，「奶」的右邊是「乃」。它們又藏著什麼祕密呢？我們繼續看下去！下一題你一定可以的！',
+ ok:'兩個字左邊都是「女」，右邊不一樣：「媽」的右邊是「馬」，「奶」的右邊是「乃」。它們又藏著什麼祕密呢？我們繼續看下去！'},
+{type:'mc2',tag:'第一關',title:'讀一讀　第 10 題',lead:'兩個字都要回答喔！',both:'「媽」讀 ㄇㄚ，「奶」讀 ㄋㄞˇ，讀音不一樣！為什麼呢？我們來找答案！',subs:[
+ {listen:['媽'],q:'媽媽的「媽」讀什麼音？',opts:[{t:'ㄇㄚ',ok:1},{t:'ㄋㄞˇ'}],h:'按喇叭鍵聽一聽，「媽」唸起來像「馬」喔！',ok:'「媽」讀做 ㄇㄚ。'},
+ {listen:['奶'],q:'奶奶的「奶」讀什麼音？',opts:[{t:'ㄇㄚ'},{t:'ㄋㄞˇ',ok:1}],h:'按喇叭鍵聽一聽，「奶」唸起來像「乃」喔！',ok:'「奶」讀做 ㄋㄞˇ。'}]},
+{type:'mc2',tag:'第一關',title:'聽一聽　第 11 題',lead:'兩個字都要回答喔！',both:'「媽」的讀音像「馬」，「奶」的讀音像「乃」！原來右邊的部分會告訴我們讀音。',subs:[
+ {listen:['女','馬','媽'],q:'「媽」的讀音像「女」還是「馬」？',opts:[{t:'女'},{t:'馬',ok:1}],h:'按喇叭鍵唸唸看：女、馬、媽，哪兩個字的聲音比較像？',ok:'「媽」ㄇㄚ 像「馬」ㄇㄚˇ。'},
+ {listen:['女','乃','奶'],q:'「奶」的讀音像「女」還是「乃」？',opts:[{t:'女'},{t:'乃',ok:1}],h:'按喇叭鍵唸唸看：女、乃、奶，哪兩個字的聲音比較像？',ok:'「奶」ㄋㄞˇ 像「乃」ㄋㄞˇ。'}]},
+{type:'mc',tag:'第二關',title:'小托馬斯家裡來了客人，她是誰呢？',lead:'用學過的方法，認識一個新的字「姑」吧！',pic:AUNT,q:'爸爸的姊姊或妹妹，是小托馬斯的誰？',opts:[{t:'奶奶',h:'奶奶是爸爸的媽媽喔！爸爸的姊姊或妹妹，小托馬斯要叫她……？'},{t:'姑姑',ok:1}],ok:'爸爸的姊姊或妹妹，就是姑姑。'},
+{type:'write',tag:'第二關',title:'認識新字：姑',eq:'女 ＋ 古 ＝ 姑',lead:'姑 ＝ 女（形旁）＋ 古（聲旁），讀做 ㄍㄨ。',says2:['先寫形旁「女」：和女性有關。','再寫聲旁「古」：唸起來像 ㄍㄨ。'],chars:[['女',''],['古',''],['姑','ㄍㄨ']]},
+{type:'mc',tag:'第二關',title:'聽一聽　第 13 題',listen:['女','古','姑'],q:'女＋古＝姑。「姑」的讀音像「女」還是「古」？',opts:[{t:'女'},{t:'古',ok:1}],h:'按喇叭鍵唸唸看：女、古、姑，哪兩個字的聲音比較像？',ok:'「古」是聲旁，「姑」讀 ㄍㄨ。'},
+{type:'blocks',tag:'第三關',title:'積木拼字大挑戰　第 14 題',q:'從下面的字中，拼出 5 個代表家人的字。',lead:'先挑出一個形旁，再挑出一個聲旁，組合一個字，位置不能放錯喔！'},
+{type:'cert',tag:'證書',title:'形旁聲旁小偵探證書'}];
+
+/* ---------- 第三站 ---------- */
+const STORY=['老漢斯站了起來，','雙手高高舉起小托馬斯在空中轉了一圈，','小托馬斯咯咯笑，','伸出胖嘟嘟的小手去抓爺爺的花白鬍子。'];
+const fq=(q,sent,o,a,ok,h,tag,title)=>({type:'mc',tag,title,q,sent,opts:o.map(t=>({t,ok:t===a})),ok,h});
+const Q3='哪一個疊字可以放進句子裡？';
+const S3=[
+{type:'mc',tag:'開場',title:'慢慢讀，仔細看',story:1,full:0,q:'這段話你發現了什麼特別的地方嗎？',opts:[{t:'句子裡的每個字都不一樣',h:'答錯囉！再仔細讀一次句子，是不是有兩個一樣的字一起出現呢？再選一次！'},{t:'有兩個一樣的字一起出現',ok:1},{t:'每一句都一樣長',h:'答錯囉！比一比，「老漢斯站了起來」很短，下一句長多了，每一句不一樣長喔！再仔細讀一次句子，再選一次！'}],ok:'答對了！句子裡有兩個一樣的字一起出現，這就叫作疊字，「疊字」會讓句子唸起來更生動喔！'},
+{type:'multi',tag:'第一關',title:'故事裡找一找　第 1 題',q:'剛剛讀過的句子裡，藏著好幾個疊字，你全都找到了嗎？快把它們通通點出來吧！',opts:['花白','高高','空中','咯咯','小手','嘟嘟'],ans:['高高','咯咯','嘟嘟'],
+ h1:'答錯囉！再比一比，「花」和「白」是一樣的字嗎？「空」和「中」呢？要找疊字喔！再選一次！',h2:'答錯囉！「小手」的「小」和「手」不一樣。句子裡雖然有兩個「小」，可是它們隔得很遠，沒有連在一起喔！再選一次！',h3:'還有沒找到的疊字喔！用手指一個字一個字慢慢讀，看到疊字就停下來。再找一找！',ok:'答對了！你真厲害！「高高」、「咯咯」、「嘟嘟」都是疊字！'},
+fq(Q3,'院子裡的大樹長得（　　）的，小托馬斯要抬起頭，才看得到樹頂。',['咯咯','高高','嘟嘟'],'高高','答對了！「高高」是疊字，好像看見大樹好高、好高，小托馬斯要把頭抬起來才看得到樹頂！','答錯囉！這句話在說大樹的樣子，小托馬斯要抬起頭才看得到樹頂，哪兩個字放進去，才讓人知道大樹很高呢？再選一次！','第一關','故事裡找一找　第 2 題'),
+fq(Q3,'小托馬斯伸出胖（　　）的小手，去抓爺爺的花白鬍子。',['高高','咯咯','嘟嘟'],'嘟嘟','答對了！「胖嘟嘟」後面的「嘟嘟」是疊字，讓人看見小托馬斯的小手又圓又軟，好可愛！','答錯囉！這句話在說小手的樣子，「胖」後面加上哪兩個字，小手才會變得又圓又可愛呢？再選一次！','第一關','故事裡找一找　第 3 題'),
+fq(Q3,'爺爺把小托馬斯舉起來轉圈圈，小托馬斯（　　）笑。',['咯咯','嘟嘟','通通'],'咯咯','答對了！「咯咯」是疊字，好像真的聽到小托馬斯開心的笑聲！','答錯囉！這句話在說笑的聲音，哪兩個字唸起來最像小寶寶的笑聲呢？再選一次！','第一關','故事裡找一找　第 4 題'),
+fq('小托馬斯的臉紅得像蘋果，可以改成哪一個疊字？','小托馬斯的臉頰紅（　　）的，好可愛！',['高高','咯咯','通通'],'通通','答對了！「紅通通」和「胖嘟嘟」一樣，後面的「通通」是疊字，讓人看見小托馬斯紅紅的臉頰。','答錯囉！這句話在說臉頰的顏色，「紅」後面加上哪兩個字，才像「胖嘟嘟」一樣呢？再選一次！','第一關','故事裡找一找　第 5 題'),
+fq(Q3,'爺爺看著小托馬斯，眼睛亮（　　）的，笑得好開心！',['咯咯','晶晶','高高'],'晶晶','答對了！「亮晶晶」後面的「晶晶」也是疊字，讓人看見爺爺的眼睛閃閃發亮。','答錯囉！這句話在說眼睛很亮，「亮」後面加上哪兩個字，才像「紅通通」一樣呢？再選一次！','第一關','故事裡找一找　第 6 題'),
+{type:'info',tag:'第二關',title:'生活中的疊字',lv:1,says:['疊字不只藏在故事裡。我們每天的生活中，也到處都有疊字喔！一起去找一找吧！']},
+fq('爸爸忙得滿頭大汗，他會拿毛巾怎麼做呢？選一個疊字放進句子裡吧！','爸爸工作得滿頭大汗，停下來用毛巾（　　）汗，又繼續忙。',['通通','擦擦','咯咯'],'擦擦','答對了！「擦擦」是疊字，好像看見爸爸拿著毛巾，在額頭上擦了幾下。','答錯囉！這句話在說爸爸用毛巾做的動作，哪兩個字放進去，才像把汗擦掉呢？再選一次！','第二關','生活中的疊字　第 7 題'),
+fq('冬天的早上好冷喔！媽媽端來的湯是什麼樣子呢？選一個疊字放進句子裡吧！','冬天的早上，媽媽端來一碗熱（　　）的湯。',['汪汪','騰騰','答答'],'騰騰','答對了！「熱騰騰」後面的「騰騰」是疊字，好像看見湯在冒煙，好溫暖！','答錯囉！這句話在說湯很熱，「熱」後面加上哪兩個字，才像看見湯冒出熱氣呢？再選一次！','第二關','生活中的疊字　第 8 題'),
+fq('下過雨，走出家門，路上變成什麼樣子了呢？選一個疊字放進句子裡吧！','下過雨，路上溼（　　）的，走路要小心。',['答答','汪汪','騰騰'],'答答','答對了！「溼答答」後面的「答答」是疊字，好像看見地上到處都是水。','答錯囉！這句話在說路上很溼，「溼」後面加上哪兩個字，才像看見地上都是水呢？再選一次！','第二關','生活中的疊字　第 9 題'),
+fq('放學回到家，小狗跑過來迎接你，牠會怎麼叫呢？選一個疊字放進句子裡吧！','我一回到家，小狗就（　　）叫，搖著尾巴來迎接我。',['擦擦','答答','汪汪'],'汪汪','答對了！「汪汪」是疊字，好像真的聽到小狗開心的叫聲！','答錯囉！這句話在說小狗的叫聲，哪兩個字唸起來最像小狗在叫呢？再選一次！','第二關','生活中的疊字　第 10 題'),
+fq('剛出爐的麵包，摸起來是什麼感覺呢？選一個疊字放進句子裡吧！','剛出爐的麵包軟（　　）的，好香喔！',['騰騰','綿綿','汪汪'],'綿綿','答對了！「軟綿綿」後面的「綿綿」是疊字，好像摸到又軟又蓬的麵包。','答錯囉！這句話在說麵包摸起來很軟，「軟」後面加上哪兩個字，才像摸到軟軟的麵包呢？再選一次！','第二關','生活中的疊字　第 11 題'),
+{type:'end3',tag:'結尾',title:'恭喜你，全部完成了！'}];
+const END3='兩關都闖過了！你發現了：疊字就是同一個字連著出現兩次。故事裡有疊字，生活中也到處都有疊字，讓句子唸起來更生動有趣喔！';
+
+/* ---------- 第四站 ---------- */
+const MOODS=[['開心','心裡很高興，會想笑。','開心的時候，你會笑，還是會哭呢？','爺爺開心地抱起小托馬斯。'],
+['緊張','心怦怦跳，很怕出錯。','緊張的時候，你的心會怎麼跳？','爺爺打破了碗，緊張地推開椅子。'],
+['生氣','很不高興，說話很大聲。','生氣的時候，說話會變大聲還是變小聲？','爸爸生氣地大聲對爺爺講話。'],
+['不耐煩','覺得好煩，不想再做了。','「煩」就是覺得很煩。哪一個意思裡有「煩」字呢？','媽媽不耐煩地拿布擦桌子。'],
+['孤單','只有一個人，沒有人陪。','孤單的時候，身邊有人陪你嗎？','爺爺一個人在角落吃飯，很孤單。'],
+['懊悔','做錯了事，心裡很後悔。','「悔」就是「後悔」的悔。哪一個意思裡有「後悔」呢？','媽媽懊悔地掉下眼淚。']];
+const mq=(sent,o,a,h,rv,tag,title)=>({type:'mc',tag,title,sent,opts:o.map(t=>({t,ok:t===a})),h,rv});
+const S4=[
+{type:'pairs',tag:'第一關',title:'心情連連看',tx:1,mode:'each',lead:'《爺爺的木碗》裡，大家有好多不同的心情。這些心情是什麼意思呢？先點左邊的心情，再點右邊的意思，把它們連起來吧！',
+ L:MOODS.map(m=>m[0]),R:MOODS.map(m=>m[1]),Rsay:1,first:'先點左邊的心情，再點右邊的意思吧！',
+ hint:(i,n)=>n<2?MOODS[i][2]:`「${MOODS[i][0]}」的意思是：「${MOODS[i][1]}」找找看在哪裡？`,story:MOODS.map(m=>m[3]),
+ ok:'第一關過關了！你已經知道這些心情的意思了！到「第二關」，幫故事裡的句子塗上心情的顏色吧！'},
+{type:'info',tag:'第二關',title:'故事心情調色盤',says:['《爺爺的木碗》裡，每個家人都有不同的心情。請你當個小畫家，從心情調色盤裡挑出合適的形容詞，為句子塗上心情的顏色吧！']},
+mq('爺爺（　　）抱起小托馬斯，小托馬斯高興地咯咯笑。',['生氣地','開心地','懊惱地'],'開心地','答錯囉！小托馬斯被抱起來，高興得咯咯笑，那抱著他的爺爺，心情是不是也很好呢？再選一次！','答案是「開心地」。小托馬斯被抱起來咯咯笑，抱著他的爺爺也是「開心地」抱起他。下一題你一定可以的！','第二關','故事心情調色盤　第 1 題'),
+mq('越來越老的爺爺，不小心打破了碗，（　　）推開椅子，要撿起碎片。',['快樂地','得意地','緊張地'],'緊張地','答錯囉！爺爺是「不小心」打破碗的，他急著推開椅子撿碎片，心裡不會覺得快樂喔！再選一次！','答案是「緊張地」。爺爺不小心打破碗，急著推開椅子撿碎片，心裡很「緊張」。下一題你一定可以的！','第二關','故事心情調色盤　第 2 題'),
+mq('爺爺打破了碗，爸爸（　　）大聲對爺爺講話。',['生氣地','悲傷地','快樂地'],'生氣地','答錯囉！碗被打破了，還要收拾碎片，爸爸又「大聲」講話，他的心情會是什麼呢？再選一次！','答案是「生氣地」。碗破了還要收拾，爸爸「大聲」講話，是因為他很「生氣」。下一題你一定可以的！','第二關','故事心情調色盤　第 3 題'),
+mq('爺爺把湯灑了出來，媽媽（　　）拿布擦拭桌上的湯汁。',['快樂地','不耐煩地','悲傷地'],'不耐煩地','答錯囉！湯灑出來弄髒了桌子，媽媽又要停下來擦乾淨，她心裡會快樂嗎？再選一次！','答案是「不耐煩地」。湯灑出來，媽媽又要停下來擦桌子，心裡覺得很「不耐煩」。下一題你一定可以的！','第二關','故事心情調色盤　第 4 題'),
+mq('爺爺一個人在角落吃飯，看起來很（　　）。',['興奮','孤單','快樂'],'孤單','答錯囉！爺爺一個人坐在角落，沒有人陪他、跟他說話，他覺得很寂寞。再選一次！','答案是「孤單」。爺爺「一個人」坐在「角落」，沒有人陪他，所以很「孤單」。下一題你一定可以的！','第二關','故事心情調色盤　第 5 題'),
+mq('看到小托馬斯做木碗要給爸爸媽媽用，媽媽瑪莉（　　）掉下眼淚。',['快樂地','懊悔地','憤怒地'],'懊悔地','答錯囉！爸爸和媽媽這時候才發現，自己對爺爺很不好，小托馬斯還學了起來。媽媽感到後悔又難過。再選一次！','答案是「懊悔地」。媽媽發現自己對爺爺不好，小托馬斯還學了起來，她後悔得掉下眼淚，所以是「懊悔地」。下一題你一定可以的！','第二關','故事心情調色盤　第 6 題'),
+{type:'info',tag:'第二關',title:'調色盤完成了！',says:['調色盤完成了！想一想：故事最後，爸爸媽媽的心情變了，你覺得爺爺的心情又會變成什麼顏色呢？到「第三關」找找答案吧！']},
+{type:'info',tag:'第三關',title:'生活心情調色盤',says:['我們每天也會有好多不同的心情！先幫爺爺的心情塗上顏色，再從調色盤裡找出合適的形容詞，為句子塗上心情的顏色吧！']},
+mq('故事最後，爸爸媽媽請爺爺回到餐桌一起吃飯，爺爺（　　）笑了。',['感動地','害怕地','無聊地'],'感動地','答錯囉！爺爺好久都一個人在角落吃飯，現在家人又陪著他了，他心裡會是什麼感覺呢？再選一次！','答案是「感動地」。家人又陪爺爺一起吃飯，爺爺心裡暖暖的，所以是「感動地」笑了。下一題你一定可以的！','第三關','生活心情調色盤　第 1 題'),
+mq('生日那天，小美收到好朋友送的禮物，她（　　）拆開包裝紙。',['興奮地','傷心地','無聊地'],'興奮地','答錯囉！生日收到禮物，很想快點知道裡面是什麼，心裡會傷心或無聊嗎？再選一次！','答案是「興奮地」。收到禮物，很想快點看到裡面是什麼，所以是「興奮地」拆開。下一題你一定可以的！','第三關','生活心情調色盤　第 2 題'),
+mq('輪到小明上臺說故事了，他的心怦怦跳，（　　）握緊拳頭。',['得意地','緊張地','生氣地'],'緊張地','答錯囉！「心怦怦跳」又「握緊拳頭」，上臺前的心情會是什麼呢？再選一次！','答案是「緊張地」。上臺前心怦怦跳、握緊拳頭，這是「緊張」的樣子。下一題你一定可以的！','第三關','生活心情調色盤　第 3 題'),
+mq('弟弟把我堆好的積木推倒了，我（　　）大叫：「不要碰！」',['快樂地','害羞地','生氣地'],'生氣地','答錯囉！好不容易堆好的積木被推倒，我還「大叫」，心情會好嗎？再選一次！','答案是「生氣地」。積木被推倒，我「大叫」，表示心裡很「生氣」。下一題你一定可以的！','第三關','生活心情調色盤　第 4 題'),
+mq('小華的好朋友轉學了，下課時她（　　）看著那個空空的座位。',['難過地','興奮地','得意地'],'難過地','答錯囉！好朋友不在了，座位「空空的」，再也不能一起玩，心裡會是什麼感覺呢？再選一次！','答案是「難過地」。好朋友轉學了，看著空座位很捨不得，所以是「難過地」看著。下一題你一定可以的！','第三關','生活心情調色盤　第 5 題'),
+mq('轟隆隆！打雷了，妹妹（　　）躲進媽媽的懷裡。',['驕傲地','害怕地','開心地'],'害怕地','答錯囉！聽到很大的雷聲，妹妹馬上「躲」起來，她的心情會是怎樣呢？再選一次！','答案是「害怕地」。雷聲很大，妹妹趕快躲進媽媽懷裡，因為她很「害怕」。下一題你一定可以的！','第三關','生活心情調色盤　第 6 題'),
+mq('哥哥跑步比賽得到第一名，他（　　）舉起獎牌給大家看。',['難過地','驕傲地','害怕地'],'驕傲地','答錯囉！得到「第一名」，還想「舉起獎牌給大家看」，心裡會是什麼感覺呢？再選一次！','答案是「驕傲地」。得到第一名，很想讓大家看到，所以是「驕傲地」舉起獎牌。下一題你一定可以的！','第三關','生活心情調色盤　第 7 題'),
+{type:'end4',tag:'結尾',title:'調色盤完成了！'}];
+const END4=['調色盤完成了！換你說說看：今天你的心情是什麼顏色？','說說看：發生了什麼事，讓你有這種心情呢？'];
+const TODAY=['興奮','緊張','生氣','難過','害怕','驕傲'];
+
+const STN={
+s1:{no:'第一站｜系列一',name:'認識木',ch:'木',sub:'從「木」變成大森林！',head:'第一站｜系列一：認識木　木・林・森 小樹探險',total:18,reveal:0,next:'下一關 ▶',steps:S1,
+ note:'第一次就答對得 2 顆星，看過提示後答對得 1 顆星；釣魚和連連看全部沒錯得 2 顆星，有錯得 1 顆星。滿分 18 顆。'},
+s2:{no:'第二站｜系列二',name:'我們都是一家人',ch:'爺',sub:'形旁聲旁是一家，有的住左右，有的住上下！',head:'第二站｜系列二：我們都是一家人　爺・爸・媽・奶・姑 形旁聲旁小偵探',total:36,reveal:1,next:'下一題 ▶',steps:S2,
+ intro:'形旁一樣、聲旁不一樣，讀音不同（爸／爺、媽／奶）。口訣：形旁看意思，聲旁聽聲音。',
+ note:'第一次答錯給提示，第二次答錯公布答案。第一次就答對得 2 顆星，看過提示後答對得 1 顆星；兩題同頁的，每題第一次答對各得 1 顆星。積木拼字每個字沒拼錯得 2 顆，拼錯過得 1 顆。滿分 36 顆。'},
+s3:{no:'第三站｜系列三',name:'慢慢讀，仔細看',ch:'疊',sub:'一樣的字手牽手，疊字也有大學問！',head:'第三站｜系列三：慢慢讀，仔細看——認識疊字',total:22,reveal:0,next:'下一題 ▶',steps:S3,
+ note:'第 1 到 11 題第一次就答對得 2 顆星，答錯後再試一次答對得 1 顆星，最多 22 顆。'},
+s4:{no:'第四站｜系列四',name:'心情調色盤',ch:'心',sub:'形容詞像彩虹，心情顏色各不同！',head:'第四站｜系列四：心情調色盤',total:38,reveal:1,back:1,next:'下一題 ▶',steps:S4,
+ note:'第一次就答對得 2 顆星；看過提示後答對得 1 顆星；答錯兩次會顯示答案，得 0 顆星。滿分 38 顆。'}};
+const IDS=['s1','s2','s3','s4'];
+
+/* ---------- state ---------- */
+let S={view:'home',st:{}};
+const A=id=>S.st[id]||(S.st[id]={i:0,r:{}});
+const R=(id,i)=>{const a=A(id);return a.r[i]||(a.r[i]={})};
+const stars=id=>Object.values(A(id).r).reduce((s,r)=>s+(r.stars||0),0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cur=()=>S.view;const stn=()=>STN[cur()];
+
+/* ---------- speech text ---------- */
+const ANN='叮咚！小朋友，車票拿好了嗎？歡迎搭上「爺爺的木碗」語文探險列車！還記得老漢斯爺爺嗎？爺爺老了，只能在角落用木碗吃飯。咦？為什麼小托馬斯做了一個木碗，一家人又回到餐桌團聚了呢？答案就在遊戲裡喔！看字形、拆結構、找疊字、調心情，字詞句裡的祕密，等你一站一站去發現！嘟嘟——列車要出發囉！第一站，系列一：認識木——從「木」變成大森林！第二站，系列二：我們都是一家人——形旁聲旁是一家，有的住左右，有的住上下！第三站，系列三：慢慢讀，仔細看——一樣的字手牽手，疊字也有大學問！第四站，系列四：心情調色盤——形容詞像彩虹，心情顏色各不同！每到一站，就能收集亮晶晶的星星！準備好了嗎？列車出發囉！';
+
+/* ---------- views ---------- */
+const trainSvg=`<svg class="train" viewBox="0 0 720 220" role="img" aria-label="語文探險列車">
+<g fill="#2f8a55"><circle cx="40" cy="120" r="46"/><circle cx="110" cy="104" r="56"/><circle cx="640" cy="112" r="52"/><circle cx="700" cy="128" r="40"/></g>
+<g fill="#57b876"><circle cx="70" cy="136" r="34"/><circle cx="668" cy="140" r="30"/></g>
+<rect x="0" y="176" width="720" height="44" fill="#174e2e"/>
+<g stroke="#a8703f" stroke-width="6">${Array.from({length:19},(_,k)=>`<line x1="${k*40}" y1="196" x2="${k*40+20}" y2="196"/>`).join('')}</g>
+<line x1="0" y1="190" x2="720" y2="190" stroke="#d9c3a3" stroke-width="4"/>
+${['木','爺','疊','心'].map((c,k)=>{const x=40+k*118;return `<g><rect x="${x}" y="88" width="106" height="86" rx="10" fill="${k%2?'#c08a55':'#a8703f'}"/><rect x="${x}" y="88" width="106" height="12" rx="6" fill="#7d4f28"/><rect x="${x+22}" y="106" width="62" height="50" rx="8" fill="#fff8ea"/><text x="${x+53}" y="146" text-anchor="middle" font-size="40" font-weight="700" fill="#1f6a3f" font-family="LXGW WenKai TC,serif">${c}</text><circle cx="${x+24}" cy="178" r="12" fill="#2b2b2b"/><circle cx="${x+82}" cy="178" r="12" fill="#2b2b2b"/><circle cx="${x+24}" cy="178" r="4" fill="#d9c3a3"/><circle cx="${x+82}" cy="178" r="4" fill="#d9c3a3"/><rect x="${x+106}" y="150" width="12" height="6" fill="#4a3320"/></g>`}).join('')}
+<g><rect x="512" y="100" width="128" height="74" rx="12" fill="#c8372d"/><rect x="580" y="58" width="60" height="70" rx="8" fill="#a12a22"/><rect x="592" y="70" width="36" height="28" rx="5" fill="#fff8ea"/><rect x="530" y="64" width="22" height="40" rx="4" fill="#2b2b2b"/><rect x="524" y="58" width="34" height="10" rx="4" fill="#2b2b2b"/><circle cx="650" cy="140" r="10" fill="#f5b80a"/><circle cx="540" cy="178" r="14" fill="#2b2b2b"/><circle cx="612" cy="178" r="14" fill="#2b2b2b"/><circle cx="540" cy="178" r="5" fill="#d9c3a3"/><circle cx="612" cy="178" r="5" fill="#d9c3a3"/></g>
+<g fill="#ffffff" opacity=".85"><circle cx="548" cy="40" r="12"/><circle cx="572" cy="26" r="16"/><circle cx="604" cy="18" r="11"/></g>
+</svg>`;
+
+function home(){return `<section class="band hero"><div class="wrap">
+<span class="sign">歡迎上車</span>
+<h1>爺爺的木碗，互動學習平台</h1><p class="sub">四系列合輯：語文探險列車</p>${trainSvg}</div></section>
+<section class="band"><div class="wrap">
+<div class="speech"><div class="ding">叮——咚！</div>
+<p>小朋友，車票拿好了嗎？歡迎搭上「爺爺的木碗」語文探險列車！</p>
+<p>還記得老漢斯爺爺嗎？爺爺老了，只能在角落用木碗吃飯。咦？為什麼小托馬斯做了一個木碗，一家人又回到餐桌團聚了呢？答案就在遊戲裡喔！</p>
+<p>看字形、拆結構、找疊字、調心情，字詞句裡的祕密，等你一站一站去發現！嘟嘟——列車要出發囉！</p>
+<ul class="stops">${IDS.map(k=>{const s=STN[k];return `<li><b>${s.no}：${s.name}</b>——${s.sub}</li>`}).join('')}</ul>
+<p>每到一站，就能收集亮晶晶的星星！準備好了嗎？列車出發囉！</p></div>
+<div class="row" style="margin-top:18px"><button class="btn ghost" id="ann">聽列車長廣播</button><button class="btn go" id="board">上車出發 ▶</button></div>
+</div></section>`}
+
+function menu(){return `<section class="band"><div class="wrap">
+<div class="top"><button class="btn ghost" id="back">◀ 回到月台</button><span class="stars">★ <b>${IDS.reduce((s,k)=>s+stars(k),0)}</b> / ${IDS.reduce((s,k)=>s+STN[k].total,0)}</span></div>
+<h2>要去哪一站呢？</h2>
+<div class="st">${IDS.map(k=>{const s=STN[k];return `<button class="stc open" data-go="${k}"><span class="no">${s.no}</span><span class="ch">${s.ch}</span><h3>${s.name}</h3><span>${s.sub}</span><span class="sc">★ <b>${stars(k)}</b> / ${s.total}</span></button>`}).join('')}</div>
+</div></section>`}
+
+function head(s,st,i){return `<div class="top"><button class="btn ghost" id="toMenu">◀ 車站選單</button><span class="row"><button class="btn ghost" id="restart">從頭開始</button><span class="stars">★ <b>${stars(cur())}</b> / ${s.total}</span></span></div>
+<p class="kai" style="margin:0;font-size:18px;color:var(--wood);font-weight:700">${s.head}</p>
+<div class="dots">${s.steps.map((_,k)=>`<i class="${k===i?'c':isDone(cur(),k)?'d':''}"></i>`).join('')}</div>
+<span class="tag">${st.tag}</span><h2>${st.title}</h2>`}
+
+const FREE=['info','write','end1','end3','end4','cert'];
+const isDone=(id,i)=>{const st=STN[id].steps[i];return FREE.includes(st.type)?i<A(id).i:!!(A(id).r[i]||{}).done};
+
+const gotLine=(n,ok)=>`<span class="got">${ok&&/^答對/.test(ok)?'':'答對了！'}${n>0?`得到 ${'★'.repeat(n)} ${n} 顆星`:''}</span>`;
+function sentBox(q,r){const a=q.opts.find(o=>o.ok).t;const filled=q.sent.split(BL).join(a);
+ const show=r.done?q.sent.split(BL).join(`<mark style="--mc:${col(a)}">${a}</mark>`):q.sent.split(BL).join('<span class="blank">（　　）</span>');
+ return `<div class="sent say">${sp(r.done?filled:q.sent)}<p>${show}</p></div>`}
+const storyBox=()=>`<div class="story say">${sp(STORY.join(''))}<div>${STORY.map(l=>`<p>${l}</p>`).join('')}</div></div>`;
+
+function mcq(q,r,path,full){const w=r.wrong||[],d=r.done;const h=!d&&w.length?(q.h||q.opts[w[w.length-1]].h):'';
+const after=q.afterSay?`${say(q.afterSay[0])}${q.chain?'<div class="chain"><span>木碗</span>←<span>木頭</span>←<span>大樹</span></div>':''}${say(q.afterSay[1])}`:'';
+return `${q.lead?say(q.lead,'lead'):''}${q.story?storyBox():''}${q.pic?`<div class="pic">${q.pic}</div>`:''}${q.anim?`<div class="row" style="justify-content:center"><button class="btn ghost replay" id="replay">再看一次</button></div>`:''}
+${q.listen?listen(q.listen):''}${q.q?say(q.q,'q'):''}${q.sent?sentBox(q,r):''}
+<div class="opts">${q.opts.map((o,k)=>`<div class="optw"><button class="opt ${d&&o.ok?'right':''} ${w.includes(k)?'wrong':''}" data-a="${path}" data-k="${k}" ${d||w.includes(k)?'disabled':''}><b>${L[k]}</b>${o.t}</button>${sp(o.t)}</div>`).join('')}</div>
+${h?hintBox(h):''}
+${d?(r.rev?`<div class="rev" role="status"><span class="got">再接再厲！</span>${say(q.rv||`答案是「${q.opts.find(o=>o.ok).t}」。`)}</div>`
+ :`<div class="ok" role="status">${gotLine(r.stars||0,q.ok)}${q.ok?say(q.ok):''}${after}</div>`):''}`}
+
+function body(id,st,i){const r=R(id,i),s=STN[id];
+switch(st.type){
+case 'mc':return mcq(st,r,`${i}`,st.full??2);
+case 'mc2':{r.sub=r.sub||st.subs.map(()=>({}));return `${st.lead?say(st.lead,'lead'):''}${st.subs.map((q,k)=>`<div class="sub">${mcq(q,r.sub[k],`${i}.${k}`,1)}</div>`).join('')}${r.done?`<div class="ok" role="status"><span class="got">兩題都答對了！${r.stars?`得到 ${'★'.repeat(r.stars)} ${r.stars} 顆星`:''}</span>${say(st.both)}</div>`:''}`}
+case 'part':return part(st,r,i);
+case 'write':return write(st,r,i);
+case 'info':return `${st.lv?`<p class="score" style="font-size:28px">第一關完成！你已經得到 ★ <b>${lvStars(id,1,6)}</b> 顆星星！</p>`:''}${st.says.map(t=>say(t,'lead')).join('')}`;
+case 'fish':return fish(r,i);
+case 'pairs':return pairs(st,r,i);
+case 'blocks':return blocks(st,r);
+case 'multi':return multi(st,r);
+case 'cert':return cert();
+case 'end1':return end1();
+case 'end3':return end3();
+case 'end4':return end4(r);}}
+const lvStars=(id,a,b)=>{let n=0;for(let k=a;k<=b;k++)n+=(A(id).r[k]||{}).stars||0;return n};
+
+function part(st,r,i){const d=r.done,w=r.wrong||[];
+const box=([c,sp_,a,b])=>{const v=st.dir==='v';
+ const cA=v?`inset(0 0 ${100-sp_}% 0)`:`inset(0 ${100-sp_}% 0 0)`,cB=v?`inset(${sp_}% 0 0 0)`:`inset(0 0 0 ${sp_}%)`;
+ const z0=v?`left:0;right:0;top:0;height:${sp_}%`:`top:0;bottom:0;left:0;width:${sp_}%`,z1=v?`left:0;right:0;bottom:0;height:${100-sp_}%`:`top:0;bottom:0;right:0;width:${100-sp_}%`;
+ const nm=v?['上面','下面']:['左邊','右邊'];
+ return `<div class="pcw"><div class="pc">${d?`<span class="g a" style="clip-path:${cA}">${c}</span><span class="g b" style="clip-path:${cB}">${c}</span>`:`<span class="g">${c}</span>
+ <button class="zone ${w.includes(0)?'x':''}" style="${z0}" data-z="0" aria-label="「${c}」的${nm[0]}"></button><button class="zone ${w.includes(1)?'x':''}" style="${z1}" data-z="1" aria-label="「${c}」的${nm[1]}"></button>`}</div>
+ ${d?`<div class="plbl"><span class="same">${a}</span> ＋ <span class="diff">${b}</span></div>`:''}</div>`};
+return `${say(st.q,'q')}<div class="pcs">${st.chars.map(box).join('')}</div>
+${!d&&w.length?hintBox(st.h):''}
+${d?(r.rev?`<div class="rev" role="status"><span class="got">再接再厲！</span>${say(st.rv)}</div>`:`<div class="ok" role="status">${gotLine(r.stars)}${say(st.ok)}</div>`):''}`}
+
+const gridSvg='<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--red)" stroke-width=".6" stroke-dasharray="3 2" opacity=".6"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg>';
+function write(st,r,i){r.tr=r.tr||{};
+return `${st.eq?`<div class="eq">${st.eq}</div>`:''}${say(st.lead,'lead')}${(st.says2||[]).map(t=>say(t,'lead')).join('')}
+<div class="wr">${st.chars.map(([c,zy],k)=>`<div class="wc"><div class="grid ${r.tr[k]?'tr':''}" data-w="${k}">${gridSvg}<span class="g">${c}</span>${r.tr[k]?'<canvas></canvas>':''}</div>
+<div class="zy">${c}${zy?`（${zy}）`:''}</div>
+<div class="row"><button class="btn ghost sm" data-tr="${k}">${r.tr[k]?'看字':'換我寫'}</button>${r.tr[k]?`<button class="btn ghost sm" data-clr="${k}">擦掉</button>`:''}${sp(c)}</div></div>`).join('')}</div>`}
+
+function fish(r,i){r.order=r.order||shuffle(FISH.map((_,k)=>k));r.caught=r.caught||[];const d=r.done;const cols=['#f6a04d','#f7d046','#ef7a6a','#9ad17a','#f3b6c8','#ffd28a'];
+return `<div class="pic">${ancient(0,1)}</div>${say(T1.fishExp,'lead')}${say(T1.fishQ,'q')}
+<div class="pond">${r.order.map((k,n)=>{const [w]=FISH[k];return `<button class="fish ${r.caught.includes(k)?'gone':''}" data-f="${k}" style="--d:${2.4+(n%5)*.45}s" aria-label="${w}" ${d?'disabled':''}>${fishSvg(w,cols[n%6])}</button>`}).join('')}</div>
+<div class="basket"><b>我的魚簍（${r.caught.length} / 6）：</b>${r.caught.map(k=>`<span class="w">${FISH[k][0]}</span>`).join('')}</div>
+${!d&&r.msg?hintBox(r.msg):''}${d?`<div class="ok" role="status">${gotLine(r.stars)}${say(T1.fishOk)}</div>`:''}`}
+
+function pairs(st,r,i){r.order=r.order||shuffle(st.L.map((_,k)=>k));r.pairs=r.pairs||{};r.errs=r.errs||{};const d=r.done;
+const rows=st.L.map((l,li)=>{const ri=r.order[li];const lm=li in r.pairs,rm=Object.values(r.pairs).includes(ri);
+ return `<button class="mi l ${lm?'m':''} ${r.sel===li?'sel':''}" data-l="${li}" ${lm||d?'disabled':''}>${st.tx?`<span class="mood" style="background:${col(l)}"></span>`:''}${l}</button><button class="mi r ${rm?'m':''} ${r.bad===ri?'bad':''}" data-r="${ri}" ${rm||d?'disabled':''}>${st.R[ri]}</button>`}).join('');
+const story=st.story?`<div class="storylist">${Object.keys(r.pairs).map(Number).sort((a,b)=>a-b).map(li=>`<div class="say">${sp(st.story[li])}<p><b>故事裡：</b>${st.story[li]}</p></div>`).join('')}</div>`:'';
+return `${st.lead?say(st.lead,'lead'):''}${st.q?say(st.q,'q'):''}
+<div class="match ${st.tx?'tx':''}" id="mbox"><svg class="lines" id="lines"></svg>${rows}</div>
+${st.Rsay?`<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">聽一聽右邊的意思</summary><div class="storylist">${st.R.map((t,k)=>`<div class="say">${sp(t)}<p><span class="mood" style="background:var(--line)"></span>${t}</p></div>`).join('')}</div></details>`:''}
+${story}${!d&&r.msg?hintBox(r.msg):''}${d?`<div class="ok" role="status">${gotLine(r.stars)}${say(st.ok)}</div>`:''}`}
+
+function blocks(st,r){r.order=r.order||shuffle(BLOCKS);r.made=r.made||[];r.slot=r.slot||[];const d=r.done;
+const fam=(rad,ws)=>`<div class="house"><h3>「${rad}」形旁家族</h3>${ws.filter(c=>r.made.includes(c)).map(c=>`<span class="w">${c}</span>`).join('')||'<span style="color:var(--soft)">還沒有人搬進來</span>'}</div>`;
+return `${say(st.q,'q')}${say(st.lead,'lead')}
+<div class="slots"><div><div class="slot" data-s="0">${r.slot[0]||''}</div><small>形旁</small></div><span class="eq" style="font-size:40px">＋</span><div><div class="slot" data-s="1">${r.slot[1]||''}</div><small>聲旁</small></div></div>
+<div class="blocks">${r.order.map(c=>`<button class="blk" data-b="${c}" ${d||r.slot.includes(c)?'disabled':''}>${c}</button>`).join('')}</div>
+<div class="row" style="justify-content:center"><button class="btn ghost sm" id="mix" ${d?'disabled':''}>再打亂一次</button></div>
+${r.msg?(r.good?`<div class="ok" role="status">${say(r.msg)}</div>`:hintBox(r.msg)):''}
+<div class="houses">${fam('父',['爸','爺'])}${fam('女',['媽','奶','姑'])}</div>
+${d?`<div class="ok" role="status">${gotLine(r.stars)}${say(B2.all)}</div>`:''}`}
+
+function multi(st,r){r.sel=r.sel||[];const d=r.done;
+return `${storyBox()}${say(st.q,'q')}
+<div class="chips">${st.opts.map(o=>`<div class="optw" style="gap:6px"><button class="chip ${d&&st.ans.includes(o)?'right':r.sel.includes(o)?'on':''}" data-m="${o}" ${d?'disabled':''} aria-pressed="${r.sel.includes(o)}">${o}</button>${sp(o)}</div>`).join('')}</div>
+${d?'':`<div class="row" style="justify-content:center"><button class="btn go" id="check">選好了</button></div>`}
+${!d&&r.msg?hintBox(r.msg):''}${d?`<div class="ok" role="status">${gotLine(r.stars,st.ok)}${say(st.ok)}</div>`:''}`}
+
+function cert(){const n=stars('s2'),r=R('s2','cert');return `<div class="cert"><h3>形旁聲旁小偵探證書</h3>
+<p>小偵探姓名：<input id="cname" maxlength="12" value="${(r.name||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}" placeholder="寫上你的名字" aria-label="小偵探姓名"></p>
+<p class="score">得到的星星：★ <b>${n}</b> / 36</p>
+<p class="big">爺・爸・媽・奶・姑</p>
+<div class="lbl">${sp('認識了「爺、爸、媽、奶、姑」。形旁看意思，聲旁聽聲音！')}<p>認識了「爺、爸、媽、奶、姑」。<br><b>形旁看意思，聲旁聽聲音！</b></p></div></div>
+<div class="next" style="justify-content:center"><button class="btn ghost" id="again">再玩一次</button><button class="btn go" id="toMenu2">回到車站選單</button></div>`}
+
+function end1(){const t=stars('s1');return `<div class="trio">
+${TRIO.map(r=>`<div><div class="c">${r[0]}</div>${trees(r[1])}<div class="lbl">${sp(`${r[0]}，${r[2]}。`)}<p>${r[2]}</p></div></div>`).join('')}</div>
+<div class="lbl motto">${sp(T1.motto)}<span>${T1.motto}</span></div>
+<div class="lbl">${sp(T1.end1)}<p>${T1.end1}</p></div>
+<div class="lbl" style="margin-top:8px">${sp(T1.end2)}<p>${T1.end2}</p></div>
+<p class="score">你得到 ★ <b>${t}</b> / 18 顆星</p>${endBtns()}`}
+const endBtns=()=>`<div class="next" style="justify-content:center"><button class="btn ghost" id="again">再玩一次</button><button class="btn go" id="toMenu2">回到車站選單</button></div>`;
+function end3(){const t=stars('s3'),ti=t>=22?'疊字小達人':t>=16?'疊字小偵探':'疊字小幫手';
+return `<p class="score">你一共得到 ★ <b>${t}</b> 顆星星（滿分 22 顆）</p>
+<p class="motto">獲得稱號：${ti}</p>
+<p style="text-align:center;font-size:20px;font-weight:700">第一關 ★ ${lvStars('s3',1,6)} 顆｜第二關 ★ ${lvStars('s3',8,12)} 顆</p>
+${say(END3)}${endBtns()}`}
+function end4(r){return `${say(END4[0],'q')}
+<div class="chips">${TODAY.map(m=>`<button class="chip ${r.mood===m?'on':''}" data-mood="${m}"><span class="mood" style="background:${col(m)}"></span>${m}</button>`).join('')}</div>
+${r.mood?`<div class="ok">${say(END4[1])}</div>`:''}
+<p class="score">三關總共得到 ★ <b>${stars('s4')}</b> / 38 顆星</p>${endBtns()}`}
+
+function game(){const id=cur(),s=STN[id],a=A(id);if(a.i>=s.steps.length)a.i=0;const i=a.i,st=s.steps[i],r=R(id,i);
+const free=FREE.includes(st.type),last=i===s.steps.length-1,done=free||r.done;
+const foot=last?'':`<div class="next">${s.back&&i>0?'<button class="btn ghost" id="prev" style="margin-right:auto">◀ 上一題</button>':''}${!free&&r.done?'<button class="btn ghost" id="redo">重玩這一題</button>':''}${done?`<button class="btn go" id="next">${i===s.steps.length-2?'看看結果 ▶':s.next}</button>`:''}</div>`;
+return `<section class="band"><div class="wrap">${head(s,st,i)}${i===0&&s.intro?say('學習重點：'+s.intro,'lead'):''}<div class="panel">${body(id,st,i)}${foot}</div>
+${last?'':`<p class="note">${s.note}</p>`}</div></section>`}
+
+/* ---------- lines for matching ---------- */
+function drawLines(){const box=document.getElementById('mbox'),svg=document.getElementById('lines');if(!box||!svg)return;const r=R(cur(),A(cur()).i);
+const b=box.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
+svg.innerHTML=Object.entries(r.pairs||{}).map(([l,ri])=>{const a=box.querySelector(`[data-l="${l}"]`).getBoundingClientRect(),c=box.querySelector(`[data-r="${ri}"]`).getBoundingClientRect();
+return `<line x1="${a.right-b.left}" y1="${a.top+a.height/2-b.top}" x2="${c.left-b.left}" y2="${c.top+c.height/2-b.top}" stroke="var(--leaf)" stroke-width="6" stroke-linecap="round"/>`}).join('')}
+const ro=new ResizeObserver(drawLines);
+
+/* ---------- drawing canvas ---------- */
+function initCanvas(cv){const g=cv.parentElement,dpr=window.devicePixelRatio||1,w=g.clientWidth,h=g.clientHeight;cv.width=w*dpr;cv.height=h*dpr;
+const x=cv.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(8,w/22);x.strokeStyle=getComputedStyle(document.body).color;let on=false;
+const pt=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);const[p,q]=pt(e);x.beginPath();x.moveTo(p,q);x.lineTo(p+.1,q+.1);x.stroke()};
+cv.onpointermove=e=>{if(!on)return;const[p,q]=pt(e);x.lineTo(p,q);x.stroke()};
+cv.onpointerup=cv.onpointercancel=()=>{on=false}}
+
+/* ---------- answering ---------- */
+function answer(r,q,k,full){const s=stn();r.wrong=r.wrong||[];const o=q.opts[k];
+ if(o.ok){r.done=1;const w=r.wrong.length;r.stars=w===0?full:s.reveal?(w===1?Math.max(full-1,0):0):Math.max(full-1,0);return true}
+ r.wrong.push(k);if(s.reveal&&r.wrong.length>=2){r.done=1;r.rev=1;r.stars=0}return false}
+
+function render(focusSel){stopAll();ro.disconnect();
+const v=S.view;app.innerHTML=v==='home'?home():v==='menu'?menu():game();
+const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+on('ann',e=>{TXT[H(ANN)]=ANN;play(H(ANN),e.currentTarget)});
+on('board',()=>go('menu'));on('back',()=>go('home'));
+app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+on('toMenu',()=>go('menu'));on('toMenu2',()=>go('menu'));
+const restart=()=>{S.st[cur()]={i:0,r:{}};go(cur())};on('again',restart);on('restart',restart);
+if(STN[v]){const id=v,a=A(id),i=a.i,st=STN[id].steps[i],r=R(id,i);
+ on('next',()=>{a.i++;go(id)});on('prev',()=>{a.i=Math.max(0,a.i-1);go(id)});
+ on('redo',()=>{delete a.r[i];render('.opt,.zone,.fish,.mi,.blk,.chip');window.scrollTo(0,0)});
+ on('replay',()=>render());
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const [si,sk]=b.dataset.a.split('.');const k=+b.dataset.k;let ok;
+  if(sk===undefined){ok=answer(r,st,k,st.full??2)}else{const sr=r.sub[+sk];ok=answer(sr,st.subs[+sk],k,1);
+   if(r.sub.every(x=>x.done)){r.done=1;r.stars=r.sub.reduce((s,x)=>s+(x.stars||0),0)}}
+  render(r.done?'#next':ok?'.opt:not([disabled])':'.hint .spk')});
+ app.querySelectorAll('.zone').forEach(b=>b.onclick=()=>{const z=+b.dataset.z;r.wrong=r.wrong||[];
+  if(z===st.ans){r.done=1;r.stars=r.wrong.length?1:2}else{if(!r.wrong.includes(z))r.wrong.push(z);r.n=(r.n||0)+1;if(r.n>=2){r.done=1;r.rev=1;r.stars=0}}
+  render(r.done?'#next':'.zone')});
+ app.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const k=b.dataset.tr;r.tr[k]=!r.tr[k];render(`[data-tr="${k}"]`)});
+ app.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{const cv=app.querySelector(`[data-w="${b.dataset.clr}"] canvas`);if(cv)initCanvas(cv)});
+ app.querySelectorAll('.grid canvas').forEach(initCanvas);
+ app.querySelectorAll('.fish').forEach(b=>b.onclick=()=>{const k=+b.dataset.f;
+  if(FISH[k][1]){r.caught.push(k);r.msg='';if(r.caught.length===6){r.done=1;r.stars=r.err?1:2}render(r.done?'#next':null)}
+  else{r.err=1;r.msg=T1.fishNo(FISH[k][0]);render();const n=app.querySelector(`[data-f="${k}"]`);if(n){n.classList.add('oops');n.focus()}}});
+ app.querySelectorAll('.mi.l').forEach(b=>b.onclick=()=>{r.sel=+b.dataset.l;r.bad=null;render(`[data-l="${b.dataset.l}"]`)});
+ app.querySelectorAll('.mi.r').forEach(b=>b.onclick=()=>{const ri=+b.dataset.r;
+  if(r.sel==null){r.msg=st.first;render();return}
+  const li=r.sel;
+  if(li===ri){r.pairs[li]=ri;r.sel=null;r.msg='';r.bad=null;
+   if(st.mode==='each'){const n=r.errs[li]||0;r.stars=(r.stars||0)+(n===0?2:n===1?1:0)}
+   if(Object.keys(r.pairs).length===st.L.length){r.done=1;if(st.mode==='whole')r.stars=Object.keys(r.errs).length?1:2}}
+  else{r.errs[li]=(r.errs[li]||0)+1;r.bad=ri;r.msg=st.hint(li,r.errs[li])}
+  render(r.done?'#next':null)});
+ app.querySelectorAll('.blk').forEach(b=>b.onclick=()=>{r.slot.push(b.dataset.b);r.msg='';r.good=0;
+  if(r.slot.length===2){const [x,y]=r.slot;const xr=RAD.includes(x),yr=RAD.includes(y);
+   if(xr&&yr){r.msg=B2.bothR(x,y);r.err=1}
+   else if(!xr&&!yr){r.msg=B2.bothP(x,y);r.err=1}
+   else if(!xr&&yr){r.msg=PHO[x][3]===y?B2.pos(x,y):B2.mis(y,x);r.err=1}
+   else if(PHO[y][3]!==x){r.msg=B2.mis(x,y);r.err=1}
+   else{const c=PHO[y][0];if(r.made.includes(c)){r.msg=B2.again(c)}else{r.made.push(c);r.stars=(r.stars||0)+(r.err?1:2);r.err=0;r.good=1;r.msg=B2.good(x,y);if(r.made.length===5)r.done=1}}
+   r.slot=[]}
+  render(r.done?'#next':'.blk:not([disabled])')});
+ app.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;if(r.slot[k]){r.slot.splice(k,1);render()}});
+ on('mix',()=>{r.order=shuffle(BLOCKS);render('#mix')});
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const o=b.dataset.m;r.sel=r.sel.includes(o)?r.sel.filter(x=>x!==o):[...r.sel,o];render(`[data-m="${o}"]`)});
+ on('check',()=>{const sel=r.sel;r.tries=r.tries||0;
+  if(sel.includes('花白')||sel.includes('空中'))r.msg=st.h1;else if(sel.includes('小手'))r.msg=st.h2;else if(st.ans.some(x=>!sel.includes(x)))r.msg=st.h3;
+  else{r.done=1;r.stars=r.tries?1:2;r.msg=''}
+  if(!r.done)r.tries++;render(r.done?'#next':'.hint .spk')});
+ app.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{r.mood=b.dataset.mood;render(`[data-mood="${r.mood}"]`)});
+ const cn=document.getElementById('cname');if(cn)cn.oninput=()=>{R('s2','cert').name=cn.value};
+ const box=document.getElementById('mbox');if(box){ro.observe(box);drawLines()}}
+if(focusSel){const e=app.querySelector(focusSel);if(e)e.focus()}}
+function go(v){S.view=v;render();window.scrollTo(0,0)}
+
+/* 所有要錄音的文字 */
+window.__SAY=()=>{const a=new Set([ANN]);const add=t=>{if(t)a.add(t)};
+ const walk=q=>{add(q.lead);add(q.q);add(q.ok);add(q.h);add(q.rv);add(q.both);add(q.h1);add(q.h2);add(q.h3);(q.afterSay||[]).forEach(add);(q.says||[]).forEach(add);(q.says2||[]).forEach(add);
+  (q.listen||[]).forEach(add);(q.chars||[]).forEach(c=>add(c[0]));
+  (q.opts||[]).forEach(o=>{if(typeof o==='string')add(o);else{add(o.t);add(o.h)}});
+  if(q.sent){add(q.sent);const ans=q.opts.find(o=>o.ok).t;add(q.sent.split(BL).join(ans));if(q.opts.every(o=>!o.ok||!q.rv))add(`答案是「${ans}」。`)}
+  (q.subs||[]).forEach(walk);if(q.type==='pairs'){add(q.first);add(q.ok);q.L.forEach((_,i)=>{add(q.hint(i,1));add(q.hint(i,2))});(q.story||[]).forEach(add);if(q.Rsay)q.R.forEach(add)}};
+ IDS.forEach(k=>STN[k].steps.forEach(walk));
+ Object.values(T1).forEach(v=>typeof v==='string'&&add(v));FISH.filter(f=>!f[1]).forEach(f=>add(T1.fishNo(f[0])));TRIO.forEach(r=>add(`${r[0]}，${r[2]}。`));
+ add(STORY.join(''));add(END3);END4.forEach(add);add('認識了「爺、爸、媽、奶、姑」。形旁看意思，聲旁聽聲音！');add('學習重點：'+STN.s2.intro);
+ const P=Object.keys(PHO);add(B2.all);RAD.forEach(x=>RAD.forEach(y=>x!==y&&add(B2.bothR(x,y))));P.forEach(x=>P.forEach(y=>x!==y&&add(B2.bothP(x,y))));
+ P.forEach(p=>{add(B2.pos(p,PHO[p][3]));add(B2.again(PHO[p][0]));add(B2.good(PHO[p][3],p));RAD.forEach(r=>{if(PHO[p][3]!==r)add(B2.mis(r,p))})});
+ return [...a].map(t=>[H(t),t])};
+
+const start=d=>{if(d&&d.st)S=Object.assign(S,d);render()};
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
