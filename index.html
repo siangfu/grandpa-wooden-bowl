@@ -126,8 +126,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .stc .sc{font-weight:700;font-size:16px}.stc .sc b{color:var(--sun)}
 .rev{margin-top:16px;border-radius:16px;padding:14px 18px;background:light-dark(#fde8dc,#3d2418);border:2px solid #e07a1f;font-size:19px}
 .rev .got{font-weight:700;color:#c25e0c;display:block;margin-bottom:4px}
-.sub{border-top:2px dashed var(--line);padding-top:14px;margin-top:18px}
-.sub:first-child{border-top:0;margin-top:0;padding-top:0}
+.subq{border-top:2px dashed var(--line);padding-top:14px;margin-top:18px}
+.subq:first-child{border-top:0;margin-top:0;padding-top:0}
 .sent{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-family:"LXGW WenKai TC",serif;font-size:clamp(22px,3.2vw,27px);line-height:1.7;margin:8px 0 14px}
 .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--wood);text-align:center;color:transparent}
 mark{background:var(--mc,var(--sun));color:#1b1b1b;border-radius:8px;padding:0 6px}
@@ -482,7 +482,7 @@ ${d?(r.rev?`<div class="rev" role="status"><span class="got">再接再厲！</sp
 function body(id,st,i){const r=R(id,i),s=STN[id];
 switch(st.type){
 case 'mc':return mcq(st,r,`${i}`,st.full??2);
-case 'mc2':{r.sub=r.sub||st.subs.map(()=>({}));return `${st.lead?say(st.lead,'lead'):''}${st.subs.map((q,k)=>`<div class="sub">${mcq(q,r.sub[k],`${i}.${k}`,1)}</div>`).join('')}${r.done?`<div class="ok" role="status"><span class="got">兩題都答對了！${r.stars?`得到 ${'★'.repeat(r.stars)} ${r.stars} 顆星`:''}</span>${say(st.both)}</div>`:''}`}
+case 'mc2':{r.sub=r.sub||st.subs.map(()=>({}));return `${st.lead?say(st.lead,'lead'):''}${st.subs.map((q,k)=>`<div class="subq">${mcq(q,r.sub[k],`${i}.${k}`,1)}</div>`).join('')}${r.done?`<div class="ok" role="status"><span class="got">兩題都答對了！${r.stars?`得到 ${'★'.repeat(r.stars)} ${r.stars} 顆星`:''}</span>${say(st.both)}</div>`:''}`}
 case 'part':return part(st,r,i);
 case 'write':return write(st,r,i);
 case 'info':return `${st.lv?`<p class="score" style="font-size:28px">第一關完成！你已經得到 ★ <b>${lvStars(id,1,6)}</b> 顆星星！</p>`:''}${st.says.map(t=>say(t,'lead')).join('')}`;
